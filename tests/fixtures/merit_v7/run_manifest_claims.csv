@@ -2,7 +2,7 @@ Key,Value
 valuation_date,2026-07-30
 claims_extract_date,2026-08-31
 claims_workflow,Merit_03_Claims
-claims_workflow_version,IP3-0.22
+claims_workflow_version,IP3-0.30
 large_claim_threshold,100000
 has_claim_dob,0
 has_paid_date,1
@@ -10,6 +10,10 @@ has_reported_date,1
 has_icd,1
 has_provider,1
 has_fob,1
-contract_version,IP4-13
+contract_version,IP4-15
 development_factors,inputs workbook
 development_bf,none
+reported_date_coverage|TPA TWO,0.968518
+reported_date_coverage|TPA THREE,0.000000
+reported_date_coverage|TPA FOUR,0.000000
+reported_date_coverage|TPA ONE,0.969340

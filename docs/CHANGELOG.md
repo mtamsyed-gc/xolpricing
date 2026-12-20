@@ -2,6 +2,23 @@
 
 Methodology and data-contract changes, newest first.
 
+## 2026-12-20 — Merit safeguard moved to contract IP4-15 (no tool change; the version stays 0.9.1)
+No methodology change and no change to any tool file a pack ships apart from this fixture and the documents.
+Owner, 20 Dec 2026: "Downstream contract re-pin sweep".
+- **Why.** Merit v12 moved its own synthetic sample from `side_tools/merit/out/alteryx/csv` to
+  `side_tools/merit/out/oracle_raw/csv`. `tests/test_merit.py` looked for the old folder, did not find it and printed
+  SKIP ("no ete-dashboard clone"), so the safeguard that a Merit format change fails here had been off since Merit v12.
+- **Fixture.** `tests/fixtures/merit_v7` rebuilt from Merit v12.8.0's sample (ete-dashboard 134e4d4, contract IP4-15,
+  claims workflow IP3-0.30). Same rows as the IP4-13 fixture (42 life-periods, 452 member-months, 130 claim lines).
+  What differs: columns now come in the contract's order; `fact_claims` gains `VisitPayerShare` and the six claims
+  fields kept as reported (blank in the sample); the manifest gains `reported_date_coverage|<TPA>` (4 keys); life-years,
+  earned premium and ultimates are written rounded (largest difference 5e-7; totals equal to 4 decimals). Company
+  names replaced as before; the rebuilt files were scanned for real company names (none).
+- **Test.** The comparison reads the new folder; a clone without that folder is now a FAIL, never a SKIP.
+- **Read as written.** `ClaimID` on a Merit v10.10+ run can be the TPA's claim number (docs/data-contracts.md 2.3):
+  `claim_count` then counts claims. Not a code change; for the owner to know.
+- `tests/fixtures/merit_v7_twin` (the Designer comparison's frozen sample, IP4-10) is untouched.
+
 ## 2026-11-09 — 0.9.1: the page moves onto the GC UI kit 1.1.1 (XU-1.0)
 No methodology or data-contract change. The browser page is now a tool page of the shared **GC UI kit**
 (private repo `mtamsyed-gc/gc-ui-kit`, standard `UI_STANDARD.md` UI-0.3; decisions D-UI1–D-UI6 of 2026-11-08), the

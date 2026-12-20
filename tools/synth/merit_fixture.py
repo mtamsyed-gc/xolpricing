@@ -1,4 +1,5 @@
-"""Build tests/fixtures/merit_v7 from Merit's own synthetic outputs (ete-dashboard side_tools/merit/out/alteryx/csv).
+"""Build tests/fixtures/merit_v7 from Merit's own synthetic outputs (ete-dashboard side_tools/merit/out/oracle_raw/csv
+from Merit v12; out/alteryx/csv before).
 
 Merit's synthetic data are fictitious, but its file register names real companies (payers, TPAs, the master cedant, a
 reinsurer), and those names also sit inside LifeKey / ClaimKey. This repository keeps no client names (README), so

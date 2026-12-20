@@ -108,10 +108,19 @@ For cedants who supply a large-claimant listing plus aggregates. Disables line-l
 ### 2.3 ETE / Merit extension mode (`E`)
 Reads the **final outputs of Merit** (ete-dashboard `side_tools/merit`, v7: interim pipeline) or of the ETE engine
 **as they are written**: nothing in Merit changes; every further adjustment (trend, completion, limits, layers) happens
-in the XoL tool. Verified against Merit v8.0.11's synthetic outputs, contract IP4-13 (`tests/test_merit.py`, fixture
-`tests/fixtures/merit_v7`, rebuilt 2026-11-06; first verified on v7.0.2). Columns are read by name, so Merit's
-additive changes pass through: `LifeID`, `ScopeStatus`, `ScopeRule` and the `contract_version` manifest key are present
-but not used. `PayerShareCapped` / `PayerShareExcess` feed the benefit limit (0.7.0; see the scope note below the table).
+in the XoL tool. Verified against Merit v12.8.0's synthetic outputs, contract IP4-15 (`tests/test_merit.py`, fixture
+`tests/fixtures/merit_v7`, rebuilt 2026-12-20; before: v8.0.11 / IP4-13 on 2026-11-06; first verified on v7.0.2).
+Columns are read by name, so Merit's additive changes pass through: `LifeID`, `ScopeStatus`, `ScopeRule`, the optional
+fields `Opt_1`-`Opt_5`, the reinsured shares, `VisitPayerShare` (IP4-14), the six claims fields kept as reported
+(`Claim_Report_Status`, `Treatment Country`, `Activity Type`, `COpt_1`-`COpt_3`; IP4-15) and the `contract_version`
+manifest key are present but not used. `PayerShareCapped` / `PayerShareExcess` feed the benefit limit (0.7.0; see the
+scope note below the table).
+
+**Meanings Merit changed without a contract step (read on a run of Merit v10.10 or later):** `ClaimID` is the TPA's
+claim number where Merit's intake mapped one (`Claim no|TPA|member key|number`, shared by the lines of one claim), else
+the line key as before; `ClaimKey` stays the unique line key. The XoL tool reads `ClaimKey` as `claim_line_id` and
+`ClaimID` as `claim_id`, so on such a run `claim_count` (distinct `claim_id`) counts claims, not lines, and A06 nets
+amounts within the claim number. No amount changes. Merit's `DevLag` and ultimates (changed in v11.6.0) are not read.
 
 **Getting the files in:** `tools\import_merit.bat "<Merit output folder>"` copies `dim_life.csv`,
 `fact_member_month.csv`, `fact_claims.csv` and `run_manifest_claims.csv` from `<folder>\csv\` (v7 layout) or
@@ -154,7 +163,7 @@ write the cap's amount, but where a cap binds on a life-period (Σ `PayerShareEx
 rate). A cap that never binds cannot be seen in the outputs; those life-periods take the plan's limit, then
 `default_benefit_limit`. The amounts the XoL tool prices stay the actual `Paid` / `OS`: the limit is applied by its
 own capping (stage 03, methodology §6). The main tables carry `ScopeStatus = In scope` only. Still open (owner):
-whether to STOP on an unknown `contract_version` (known: IP4-10 to IP4-13).
+whether to STOP on an unknown `contract_version` (known: IP4-10 to IP4-15).
 
 ## 3. Internal schema (adapter output)
 

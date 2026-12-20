@@ -1,8 +1,8 @@
 """Merit v7 outputs into the XoL tool, read as written (contract test).
 
-Fixture: tests/fixtures/merit_v7 = Merit's synthetic final outputs (ete-dashboard side_tools/merit/out/alteryx/csv,
-v8.0.9 to v8.0.11, contract IP4-13; rebuilt 2026-11-06) with company names replaced (tools/synth/merit_fixture.py); every row and column
-as Merit writes them. The Designer twin uses a frozen copy, tests/fixtures/merit_v7_twin.
+Fixture: tests/fixtures/merit_v7 = Merit's synthetic final outputs (ete-dashboard side_tools/merit/out/oracle_raw/csv,
+Merit v12.8.0, contract IP4-15; rebuilt 2026-12-20; before Merit v12 the folder was out/alteryx/csv) with company names
+replaced (tools/synth/merit_fixture.py); every row and column as Merit writes them. The Designer twin uses a frozen copy, tests/fixtures/merit_v7_twin.
 Runs 00 -> 01c -> 02 in the simulator and checks against an independent pandas computation on the fixture:
   - members: one row per life-period (LifeKey x UWY; a life renewing into 2026 keeps two rows, no A14 stop);
   - claims: InExperience = 1, not rejected, treated on or before the manifest's valuation date, matched on
@@ -36,6 +36,7 @@ import merit_fixture  # noqa: E402
 
 FIX = ROOT / "tests/fixtures/merit_v7"
 ETE = ROOT.parent / "ete-dashboard"
+MERIT_OUT = "side_tools/merit/out/oracle_raw/csv"     # Merit v12 onwards (the reference run of Merit's own sample)
 results = []
 
 
@@ -107,9 +108,13 @@ def check(out, e, tag):
 
 
 def fixture_current():
-    src = ETE / "side_tools/merit/out/alteryx/csv"
-    if not src.exists():
+    if not ETE.exists():
         print("SKIP  fixture vs Merit's current outputs (no ete-dashboard clone next to this repository)")
+        return
+    src = ETE / MERIT_OUT
+    if not src.exists():        # a clone is there but Merit moved its sample: fail, never skip (Merit v12 moved it once)
+        ok(f"Merit's synthetic outputs found in ../ete-dashboard/{MERIT_OUT} (the folder is missing: Merit moved it)",
+           False)
         return
     with tempfile.TemporaryDirectory() as t:
         merit_fixture.build(src, Path(t))
